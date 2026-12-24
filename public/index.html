@@ -651,7 +651,6 @@ f.addEventListener('submit',e=>{
   .then(r=>{if(!r.ok)throw 0;ok.textContent='Thanks, '+nm+'! Your brief is in. I’ll get back to you soon.';f.reset()})
   .catch(()=>{ok.classList.add('err');ok.textContent='Something went wrong sending that. Please email me directly instead.'});
 });
-});
 }
 </script>
 </body>
