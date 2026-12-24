@@ -519,7 +519,7 @@ const GRAD={'AI UGC ads':'linear-gradient(160deg,#2a1d6b,#d6ff3d)','Motion graph
 const esc=x=>String(x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const drId=u=>{const m=String(u).match(/drive\.google\.com\/file\/d\/([\w-]{20,})/);return m?m[1]:''};
 const ytId=u=>{const m=String(u).match(/(?:youtu\.be\/|v=|shorts\/|embed\/)([\w-]{11})/);return m?m[1]:''};
-const LIVE=/(^|\.)ashwaj\.com\.np$|netlify\.app$/.test(location.hostname);
+const LIVE=/(^|\.)ashwaj\.com\.np$|netlify\.app$|pages\.dev$|workers\.dev$/.test(location.hostname);
 PROJECTS.forEach((p,i)=>{p.i=i;const t=TYPES.find(t=>t.name===p.type)||{};if(p.vertical===undefined)p.vertical=!!t.vertical;p.yt=ytId(p.video);p.dr=drId(p.video);if(!p.thumb&&p.dr)p.thumb='https://drive.google.com/thumbnail?id='+p.dr+'&sz=w640';
  if(!p.thumb&&p.yt)p.thumb='https://i.ytimg.com/vi/'+p.yt+'/hqdefault.jpg'});
 const slug=n=>n.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
