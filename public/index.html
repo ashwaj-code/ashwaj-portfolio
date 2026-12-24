@@ -557,7 +557,7 @@ const route=()=>{
  const hz=items.filter(p=>!p.vertical),vt=items.filter(p=>p.vertical);
  cvg.innerHTML=(hz.length&&vt.length)
   ?`<h3 class="subh">Long-form <small>16:9</small></h3><div class="gh">${hz.map(card).join('')}</div><h3 class="subh">Short-form <small>9:16</small></h3><div class="gv">${vt.map(card).join('')}</div>`
-  :`<div class="${t.vertical?'gv':'gh'}">${items.map(card).join('')}</div>`;
+  :`<div class="${(t.vertical||(vt.length&&!hz.length))?'gv':'gh'}">${items.map(card).join('')}</div>`;
  cvn.hidden=items.every(p=>p.video);
  hoverize(cvg);
  cv.hidden=false;document.body.classList.add('cat');document.title=t.name+' — Ashwaj Kumar Chaurasiya';window.scrollTo(0,0);
