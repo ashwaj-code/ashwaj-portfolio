@@ -485,10 +485,11 @@ const PROJECTS=[
   const real=UGC.map((u,i)=>({type:'AI UGC ads',title:u.title||'AI UGC ad '+(i+1),client:u.client||'AI UGC ad',video:u.video,thumb:u.thumb||''}));
   const ph=Array.from({length:Math.max(0,10-real.length)},(_,i)=>({type:'AI UGC ads',title:'AI UGC ad '+(real.length+i+1),client:'Brand name',video:'',thumb:''}));
   return [...real,...ph]})(),
- {type:'Motion graphics',title:'The microwave, invented by accident',client:'Animated explainer',video:'media/motion-microwave.mp4',thumb:'media/motion-microwave.jpg'},
- {type:'Motion graphics',title:'Showreel intro',client:'Kinetic typography',video:'media/showreel-v7.mp4',thumb:'media/motion-showreel.jpg'},
- {type:'Motion graphics',title:'Motion graphics 4',client:'Motion graphics',video:'https://youtu.be/jt_PrzPuDV0',thumb:''},
- {type:'Motion graphics',title:'Motion graphics 5',client:'Motion graphics',video:'https://youtu.be/6KBQTGcH_9k',thumb:''},
+ // Long-form motion graphics hidden from the site (files kept). Remove "// hidden long-form: " to show them again.
+ // hidden long-form: {type:'Motion graphics',title:'The microwave, invented by accident',client:'Animated explainer',video:'media/motion-microwave.mp4',thumb:'media/motion-microwave.jpg'},
+ // hidden long-form: {type:'Motion graphics',title:'Showreel intro',client:'Kinetic typography',video:'media/showreel-v7.mp4',thumb:'media/motion-showreel.jpg'},
+ // hidden long-form: {type:'Motion graphics',title:'Motion graphics 4',client:'Motion graphics',video:'https://youtu.be/jt_PrzPuDV0',thumb:''},
+ // hidden long-form: {type:'Motion graphics',title:'Motion graphics 5',client:'Motion graphics',video:'https://youtu.be/6KBQTGcH_9k',thumb:''},
  // Motion graphics short-form (9:16): raw-to-reel Shorts on YouTube (unlisted)
  {type:'Motion graphics',title:'Dream: raw to reel',client:'Short-form · 9:16',video:'https://youtube.com/shorts/jE0hmzYn0ns',thumb:'',vertical:true},
  {type:'Motion graphics',title:'Fashion: raw to reel',client:'Short-form · 9:16',video:'https://youtube.com/shorts/b9n6xCqjsGY',thumb:'',vertical:true},
