@@ -396,13 +396,15 @@ textarea{min-height:120px;resize:vertical}
     <h2>Let’s make something <em>cinematic.</em></h2>
     <div class="grid">
       <div class="ways">
-        <a class="way" href="mailto:you@email.com"><span><small>Email</small>you@email.com</span><span aria-hidden="true">↗</span></a>
-        <a class="way" href="https://wa.me/9779800000000"><span><small>WhatsApp</small>+977 98XXXXXXXX</span><span aria-hidden="true">↗</span></a>
-        <a class="way" href="https://www.instagram.com/"><span><small>Instagram</small>@yourhandle</span><span aria-hidden="true">↗</span></a>
+        <a class="way" href="mailto:AshwajChaurasiya@gmail.com"><span><small>Email</small>AshwajChaurasiya@gmail.com</span><span aria-hidden="true">↗</span></a>
+        <a class="way" href="https://wa.me/9779823937530"><span><small>WhatsApp</small>+977 9823937530</span><span aria-hidden="true">↗</span></a>
+        <a class="way" href="https://www.instagram.com/ashwaj_chaurasiya/"><span><small>Instagram</small>@ashwaj_chaurasiya</span><span aria-hidden="true">↗</span></a>
       </div>
-      <form id="f" name="contact" method="POST" data-netlify="true" netlify-honeypot="bot-field" novalidate>
-        <input type="hidden" name="form-name" value="contact">
-        <p hidden><label>Leave this empty<input name="bot-field"></label></p>
+      <form id="f" name="contact" method="POST" novalidate>
+        <input type="hidden" name="access_key" id="ak">
+        <input type="hidden" name="subject" value="New project enquiry from ashwaj.com.np">
+        <input type="hidden" name="from_name" value="ashwaj.com.np">
+        <input type="checkbox" name="botcheck" hidden style="display:none">
         <div class="row2">
           <label for="n">Your name<input id="n" name="name" required autocomplete="name"></label>
           <label for="e">Email<input id="e" name="email" type="email" required autocomplete="email"></label>
@@ -636,7 +638,9 @@ pp.addEventListener('click',()=>{v.paused?v.play().catch(()=>{}):v.pause()});
 snd.addEventListener('click',()=>{v.muted=!v.muted;if(!v.muted){v.play().catch(()=>{})}snd.textContent=v.muted?'Sound on':'Sound off';snd.setAttribute('aria-label',v.muted?'Turn sound on':'Turn sound off')});
 const f=document.getElementById('f'),ok=document.getElementById('ok');
 // Contact form: set FORM_ENDPOINT to a form service URL (e.g. https://formspree.io/f/xxxx) to receive enquiries by email.
-const FORM_ENDPOINT='';
+const FORM_ENDPOINT='https://api.web3forms.com/submit';
+const WEB3FORMS_KEY=''; // access key from web3forms.com (sent to AshwajChaurasiya@gmail.com)
+document.getElementById('ak').value=WEB3FORMS_KEY;
 f.addEventListener('submit',e=>{
  e.preventDefault();
  const bad=[...f.querySelectorAll('[required]')].find(x=>!x.value.trim()||(x.type==='email'&&!x.checkValidity()));
@@ -644,7 +648,7 @@ f.addEventListener('submit',e=>{
  if(bad){ok.classList.add('err');ok.textContent='Please add your name, a valid email and a few words about the project.';bad.focus();return}
  ok.classList.remove('err');
  const nm=f.elements.name.value.trim();
- if(!FORM_ENDPOINT){ok.textContent='Thanks, '+nm+'! The form is being set up. For now, please reach me by email or WhatsApp using the details on the left.';return}
+ if(!WEB3FORMS_KEY){ok.textContent='Thanks, '+nm+'! The form is being set up. For now, please reach me by email or WhatsApp using the details on the left.';return}
  ok.textContent='Sending…';
  fetch(FORM_ENDPOINT,{method:'POST',headers:{'Accept':'application/json'},body:new FormData(f)})
   .then(r=>{if(!r.ok)throw 0;ok.textContent='Thanks, '+nm+'! Your brief is in. I’ll get back to you soon.';f.reset()})
