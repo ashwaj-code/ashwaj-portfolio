@@ -481,6 +481,16 @@ const PROJECTS=[
    {video:'https://youtube.com/shorts/HZDdmOwt3nA'},
    {video:'https://youtube.com/shorts/tv9Tj7Vkxuk'},
    {video:'https://youtube.com/shorts/QqwHi3Fzww4'},
+   {video:'https://youtube.com/shorts/A2fjBKOtNz8'},
+   {video:'https://youtube.com/shorts/ut9cqErOrww'},
+   {video:'https://youtube.com/shorts/yd7-p8I3EdI'},
+   {video:'https://youtube.com/shorts/ZdXXaz1qpLw'},
+   {video:'https://youtube.com/shorts/u124mz5_etM'},
+   {video:'https://youtube.com/shorts/yDdLAUxfyps'},
+   {video:'https://youtube.com/shorts/jKrUmm9qbT4'},
+   {video:'https://youtube.com/shorts/cIM7Xzyy0Ow'},
+   {video:'https://youtu.be/igSych5frII'},
+   {video:'https://youtu.be/1eL1QIexuUY'},
   ];
   const real=UGC.map((u,i)=>({type:'AI UGC ads',title:u.title||'AI UGC ad '+(i+1),client:u.client||'AI UGC ad',video:u.video,thumb:u.thumb||''}));
   const ph=Array.from({length:Math.max(0,10-real.length)},(_,i)=>({type:'AI UGC ads',title:'AI UGC ad '+(real.length+i+1),client:'Brand name',video:'',thumb:''}));
