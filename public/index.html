@@ -222,10 +222,11 @@ button.wk{all:unset;display:flex;flex-direction:column;gap:16px;cursor:pointer;t
 button.wk:focus-visible{outline:3px solid #6b5bff;outline-offset:4px;border-radius:26px}
 .lb{position:fixed;inset:0;z-index:100;background:rgba(0,0,0,.88);display:none;align-items:center;justify-content:center;padding:max(16px,4vw)}
 .lb.on{display:flex}
-.lb .stage{display:flex;flex-direction:column;align-items:center;gap:14px;width:min(1200px,100%)}
+.lb .stage{display:flex;flex-direction:column;align-items:center;gap:14px;width:min(1600px,100%)}
+#lbm{width:100%;display:flex;justify-content:center}
 .lb video,.lb iframe{max-width:100%;max-height:78vh;border-radius:18px;background:#000;border:0}
-.lb .hz{width:100%;aspect-ratio:16/9;height:auto}.lb .vt{height:78vh;aspect-ratio:9/16;width:auto}
-.lb video.hz{width:100%}.lb video.vt{height:78vh;width:auto}
+.lb .hz{width:min(100%,calc(80vh * 16 / 9));aspect-ratio:16/9;height:auto;max-height:80vh}.lb .vt{height:78vh;aspect-ratio:9/16;width:auto}
+.lb video.hz{width:min(100%,calc(80vh * 16 / 9))}.lb video.vt{height:78vh;width:auto}
 .lb .cap{color:#fff;display:flex;gap:14px;align-items:center;font-weight:600;font-size:15px;flex-wrap:wrap;justify-content:center;text-align:center}
 .lb .cap span{opacity:.6;font-variant-numeric:tabular-nums}
 .lb .yt{color:#fff;text-align:center;padding:40px 24px;border:1.5px dashed rgba(255,255,255,.3);border-radius:18px;width:min(560px,100%)}
