@@ -521,7 +521,7 @@ const PROJECTS=[
  {type:'Documentary',title:'Documentary 3',client:'Documentary',video:'https://youtu.be/7eiZlVkUzpk',thumb:''},
  {type:'Travel',title:'Travel film 1',client:'Client name',video:'',thumb:''},
  {type:'Travel',title:'Travel film 2',client:'Client name',video:'',thumb:''},
- {type:'Colour grade',title:'Colour grade 1',client:'Client name',video:'',thumb:''},
+ {type:'Colour grade',title:'Mountaineering: the power of colour',client:'Cinematic grade',video:'media/grade-mountains.mp4',thumb:'media/grade-mountains.jpg'},
  {type:'Colour grade',title:'Colour grade 2',client:'Client name',video:'',thumb:''},
  {type:'Colour grade',title:'Colour grade 3',client:'Client name',video:'',thumb:''},
  {type:'Colour grade',title:'Colour grade 4',client:'Client name',video:'',thumb:''}
@@ -533,21 +533,23 @@ const drId=u=>{const m=String(u).match(/drive\.google\.com\/file\/d\/([\w-]{20,}
 const ytId=u=>{const m=String(u).match(/(?:youtu\.be\/|v=|shorts\/|embed\/)([\w-]{11})/);return m?m[1]:''};
 const LIVE=/(^|\.)ashwaj\.com\.np$|netlify\.app$|pages\.dev$|workers\.dev$/.test(location.hostname);
 PROJECTS.forEach((p,i)=>{p.i=i;const t=TYPES.find(t=>t.name===p.type)||{};if(p.vertical===undefined)p.vertical=!!t.vertical;p.yt=ytId(p.video);p.dr=drId(p.video);if(!p.thumb&&p.dr)p.thumb='https://drive.google.com/thumbnail?id='+p.dr+'&sz=w640';
- if(!p.thumb&&p.yt)p.thumb='https://i.ytimg.com/vi/'+p.yt+'/hqdefault.jpg'});
+ if(!p.thumb&&p.yt){const b='https://i.ytimg.com/vi/'+p.yt+'/';const l=(p.vertical?['oardefault','maxresdefault']:['maxresdefault']).concat(['sddefault','hqdefault']).map(n=>b+n+'.jpg');p.thumb=l[0];p.alts=l.slice(1).join('|')}});
+// Swap to the next thumbnail size when YouTube has no sharp one (it serves a tiny 120x90 stand-in).
+window.thf=function(i,err){if(!err&&i.naturalWidth>200)return;const a=(i.dataset.alts||'').split('|').filter(Boolean);if(!a.length){if(err)i.remove();return}i.src=a.shift();i.dataset.alts=a.join('|')};
 const slug=n=>n.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
 const prevSrc=p=>p.preview||(/\.(mp4|webm)$/i.test(p.video)?p.video:'');
 const HOVER=matchMedia('(hover:hover) and (pointer:fine)').matches&&!matchMedia('(prefers-reduced-motion: reduce)').matches;
 const card=p=>{
  const play=!!p.video,pv=prevSrc(p);
  const tag=play?'button':'div',attr=play?` type="button" data-i="${p.i}" aria-label="Play ${esc(p.title)}"`:'';
- const img=p.thumb?`<img src="${esc(p.thumb)}" alt="" loading="lazy" onerror="this.remove()">`:'';
+ const img=p.thumb?`<img src="${esc(p.thumb)}" data-alts="${esc(p.alts||'')}" alt="" loading="lazy" decoding="async" onload="thf(this)" onerror="thf(this,1)">`:'';
  return `<${tag} class="wk"${attr}${pv?` data-prev="${esc(pv)}"`:''}><div class="th"><div class="ph" style="--g:${GRAD[p.type]||GRAD.Documentary}"><b>${esc(p.title)}</b></div>${img}<span class="stk">${esc(p.type)}</span></div><div class="meta"><div><h3>${esc(p.title)}</h3><p>${esc(p.client)}</p></div>${play?'<span class="arr" aria-hidden="true">▶</span>':''}</div></${tag}>`;
 };
 const typesUsed=TYPES.filter(t=>PROJECTS.some(p=>p.type===t.name));
 // home tiles
 const tiles=document.getElementById('tiles');
 tiles.innerHTML=typesUsed.map(t=>{const items=PROJECTS.filter(p=>p.type===t.name),cover=items.find(p=>p.thumb),pv=items.map(prevSrc).find(Boolean);
- return `<a class="tile" href="#${slug(t.name)}" style="--g:${GRAD[t.name]||GRAD.Documentary}"${pv?` data-prev="${esc(pv)}"`:''}>${cover?`<img src="${esc(cover.thumb)}" alt="" loading="lazy" onerror="this.remove()">`:''}<i aria-hidden="true">↗</i><span><b>${esc(t.name)}</b><small>${items.length} video${items.length>1?'s':''}</small></span></a>`}).join('');
+ return `<a class="tile" href="#${slug(t.name)}" style="--g:${GRAD[t.name]||GRAD.Documentary}"${pv?` data-prev="${esc(pv)}"`:''}>${cover?`<img src="${esc(cover.thumb)}" data-alts="${esc(cover.alts||'')}" alt="" loading="lazy" decoding="async" onload="thf(this)" onerror="thf(this,1)">`:''}<i aria-hidden="true">↗</i><span><b>${esc(t.name)}</b><small>${items.length} video${items.length>1?'s':''}</small></span></a>`}).join('');
 // hover previews (laptop/desktop only): muted, looping
 const hoverize=root=>{if(!HOVER)return;root.querySelectorAll('[data-prev]').forEach(el=>{
  const box=el.classList.contains('tile')?el:el.querySelector('.th');let v=null;
